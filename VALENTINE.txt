@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Elikem’s PP ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #333;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 520px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    h1 { font-size: 2.1rem; }
+    h2 { font-size: 1.4rem; }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    .highlight {
+      color: #ff4d6d;
+      font-weight: bold;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    #yes { background: #ff4d6d; color: white; }
+    #no {
+      background: #ccc;
+      position: absolute;
+      left: 55%;
+      top: 0;
+    }
+
+    .hidden { display: none; }
+
+    .success {
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup {
+      position: fixed;
+      top: 20px;
+      background: #222;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      animation: slideDown 0.5s ease;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .music-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+    }
+
+    .secret {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      color: #ff4d6d;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<audio id="music" autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="popup">🔐 Access granted to Elikem’s heart ❤️</div>
+
+<div class="card" id="mainCard">
+  <button class="music-btn" onclick="toggleMusic()">Mute 🔊</button>
+
+  <h1>Hey <span class="highlight">Elikem’s PP</span> ❤️</h1>
+
+  <p id="randomLoveText">
+    I ran the logic, checked the equations,  
+    and every path still leads to you.
+  </p>
+
+  <button onclick="generateLove()">Why I love you 💭</button>
+
+  <h2 style="margin-top:25px;">Will you be my Valentine? 💘</h2>
+
+  <div class="buttons">
+    <button id="yes">YES 💖</button>
+    <button id="no">NO 😐</button>
+  </div>
+
+  <div class="secret hidden" id="secretMsg">
+    P.S. You’re my favorite notification every day 😌❤️
+  </div>
+</div>
+
+<div class="card hidden success" id="successCard">
+  <h1>Of course you said YES 😌❤️</h1>
+
+  <p>
+    <span class="highlight">Elikem’s PP</span>,  
+    you just upgraded my happiness permanently.
+  </p>
+
+  <p>
+    Happy Valentine’s Day 💕  
+    From Elikem 💻❤️
+  </p>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const mainCard = document.getElementById("mainCard");
+  const successCard = document.getElementById("successCard");
+  const secretMsg = document.getElementById("secretMsg");
+  const music = document.getElementById("music");
+
+  const loveMessages = [
+    "You make everything feel lighter 💕",
+    "You’re my peace and my chaos 😌",
+    "You laugh, and my day improves instantly",
+    "You feel like home",
+    "You chose me, and I’ll never forget that ❤️"
+  ];
+
+  function generateLove() {
+    const msg = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+    document.getElementById("randomLoveText").innerText = msg;
+  }
+
+  noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * 260 + "px";
+    noBtn.style.top = Math.random() * 80 + "px";
+  });
+
+  yesBtn.addEventListener("click", () => {
+    mainCard.classList.add("hidden");
+    successCard.classList.remove("hidden");
+  });
+
+  function toggleMusic() {
+    if (music.paused) {
+      music.play();
+    } else {
+      music.pause();
+    }
+  }
+
+  setTimeout(() => {
+    secretMsg.classList.remove("hidden");
+  }, 5000);
+</script>
+
+</body>
+</html>
